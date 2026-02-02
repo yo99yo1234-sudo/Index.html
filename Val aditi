@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="gif-container">
+            <img id="main-gif" src="https://media.giphy.com/media/ftqLysT45BJMagKFuk/giphy.gif" alt="Cute Bear">
+        </div>
+
+        <h1 id="question">Will you be my Valentine?</h1>
+
+        <div class="btn-group">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #ffe6e6; /* Soft pink background */
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* Prevents scrollbars when button moves */
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+}
+
+.gif-container img {
+    width: 200px;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #ff4d4d;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.btn-group {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yes-btn {
+    background-color: #28a745;
+    color: white;
+    z-index: 10;
+}
+
+#no-btn {
+    background-color: #dc3545;
+    color: white;
+    position: absolute; /* Allows movement */
+}
+const yesBtn = document.getElementById("yes-btn");
+const noBtn = document.getElementById("no-btn");
+const question = document.getElementById("question");
+const gif = document.getElementById("main-gif");
+
+// Funny dialogue loop
+const phrases = [
+    "No",
+    "Are you sure?",
+    "Really sure?",
+    "Think again!",
+    "Last chance!",
+    "Surely not?",
+    "You might regret this!",
+    "Give it another thought!",
+    "Are you absolutely certain?",
+    "This could be a mistake!",
+    "Have a heart!",
+    "Don't be so cold!",
+    "Change of heart?",
+    "Wouldn't you reconsider?",
+    "Is that your final answer?",
+    "You're breaking my heart ;(",
+];
+
+let clickCount = 0;
+
+// Function to move the "No" button randomly
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    
+    noBtn.style.position = "absolute";
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+}
+
+// "No" button interaction (Hover or Click)
+noBtn.addEventListener("mouseover", () => {
+    moveButton();
+    updateText();
+});
+noBtn.addEventListener("click", () => {
+    moveButton();
+    updateText();
+});
+
+function updateText() {
+    // Loop through the phrases
+    clickCount++;
+    if (clickCount >= phrases.length) {
+        clickCount = 0; // Loop back to start if needed, or stick to the last one
+    }
+    noBtn.innerText = phrases[clickCount];
+    
+    // Make the "Yes" button grow bigger every time "No" is touched
+    const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = `${currentSize * 1.2}px`;
+    yesBtn.style.padding = `${parseFloat(window.getComputedStyle(yesBtn).padding) * 1.1}px`;
+}
+
+// "Yes" button interaction
+yesBtn.addEventListener("click", () => {
+    question.innerText = "Yay! See you on the 14th! 💖";
+    gif.src = "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"; // Happy gif
+    
+    // Hide buttons
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
